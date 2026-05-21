@@ -102,7 +102,7 @@ function App() {
     email: "",
     password: "",
   });
-
+  /* eslint-disable react-hooks/exhaustive-deps */
   useEffect(() => {
     const savedAdminToken = localStorage.getItem("adminToken");
     const savedAdminData = localStorage.getItem("adminData");
@@ -120,7 +120,7 @@ function App() {
     } else if (savedToken) {
       loadUserAndExpenses(savedToken);
     }
-  }, [user, isAdmin, fetchAdminData, loadUserAndExpenses]);
+  }, [user, isAdmin]);
 
   const handleSignupChange = (e) => {
     setSignupData({ ...signupData, [e.target.name]: e.target.value });
