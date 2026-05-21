@@ -32,7 +32,7 @@ function App() {
   const [user, setUser] = useState(null);
   const [token, setToken] = useState("");
   const [isAdmin, setIsAdmin] = useState(false);
-  const [refreshKey, setRefreshKey] = useState(0);
+
 
   // Admin States
   const [adminToken, setAdminToken] = useState("");
@@ -120,7 +120,7 @@ function App() {
     } else if (savedToken) {
       loadUserAndExpenses(savedToken);
     }
-  }, [user, isAdmin]);
+  }, [user, isAdmin, fetchAdminData, loadUserAndExpenses]);
 
   const handleSignupChange = (e) => {
     setSignupData({ ...signupData, [e.target.name]: e.target.value });
